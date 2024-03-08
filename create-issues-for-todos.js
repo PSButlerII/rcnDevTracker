@@ -83,14 +83,17 @@ function findTODOs(filePath) {
 function scanDirectory(directory, ignoreDirs = ['node_modules','dist','build','lib','coverage']) {
   fs.readdirSync(directory, { withFileTypes: true }).forEach(dirent => {
     const fullPath = path.join(directory, dirent.name);
+    console.log(`Visiting directory: ${directory}`);
     if (dirent.isDirectory()) {
       // Skip the directory if it's in the ignore list
+      console.log(`Entering directory: ${fullPath}`);
       if (ignoreDirs.includes(dirent.name)) {
         console.log(`Skipping directory: ${fullPath}`);
         return; // Skip this directory
       }
       scanDirectory(fullPath, ignoreDirs); // Recursively scan subdirectories
     } else if (dirent.isFile()){
+      console.log(`Found file: ${fullPath}`);
       const fileExtensions = ['.js', '.cs', '.json', '.cshtml'];
       const fileExtension = path.extname(dirent.name);
       if (fileExtensions.includes(fileExtension)) {
