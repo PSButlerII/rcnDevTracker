@@ -4,6 +4,7 @@
     "@fullcalendar/daygrid": "^6.0.3",
     "@fullcalendar/interaction": "^6.0.3",
     "@microsoft/signalr": "^7.0.14",
+    "@octokit/rest": "^20.0.2",
     "boostrap": "^2.0.0",
     "bootstrap": "^5.3.3",
     "eslint": "^8.57.0",
