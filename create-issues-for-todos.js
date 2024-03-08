@@ -13,8 +13,8 @@ const repo = repoDetails[1]
 
 async function issueExists (title) {
   const { data: issues } = await octokit.request('GET /repos/{owner}/{repo}/issues', {
-    owner: 'OWNER',
-    repo: 'REPO',
+    owner: 'PSButlerII',
+    repo: 'rcnDevTracker',
     state: 'open',
     labels: 'todo',
     headers: {
