@@ -100,5 +100,5 @@ function scanDirectory(directory, ignoreDirs = ['node_modules','dist','build','l
   });
 }
 
-
+console.log(`Scanning starts from: ${process.env.GITHUB_WORKSPACE}`);
 scanDirectory(process.env.GITHUB_WORKSPACE)
