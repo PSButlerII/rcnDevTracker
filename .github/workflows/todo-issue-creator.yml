@@ -20,9 +20,16 @@ jobs:
     - name: Install Dependencies
       run: npm install
       
+    - name: Print current working directory
+      run: |
+         pwd
+         
     - name: Scan for TODOs and create GitHub Issues
       env:
         GITHUB_TOKEN: ${{ secrets.For_creating_Issues }}
         GITHUB_REPOSITORY: ${{ github.repository }}
+        
+   
+
       run: |
         node create-issues-for-todos.js
