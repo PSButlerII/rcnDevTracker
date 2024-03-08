@@ -12,11 +12,14 @@ const owner = repoDetails[0]
 const repo = repoDetails[1]
 
 async function issueExists (title) {
-  const { data: issues } = await octokit.issues.listForRepo({
-    owner,
-    repo,
+  const { data: issues } = await octokit.request('GET /repos/{owner}/{repo}/issues', {
+    owner: 'OWNER',
+    repo: 'REPO',
     state: 'open',
-    labels: 'todo'
+    labels: 'todo',
+    headers: {
+      'X-GitHub-Api-Version': '2022-11-28'
+    }
   })
 
   return issues.some(issue => issue.title === title)
@@ -26,7 +29,7 @@ async function createIssue (title, body) {
   // Check if an issue with the same title already exists
   const exists = await issueExists(title)
   if (!exists) {
-    await octokit.issues.create({
+    await await octokit.request('POST /repos/{owner}/{repo}/issues', {
       owner,
       repo,
       title,
