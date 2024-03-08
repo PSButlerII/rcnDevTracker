@@ -50,13 +50,25 @@ namespace ReconDevTrack.Extentions
                 using (var fileStream = new FileStream(_logFilePath, FileMode.Append, FileAccess.Write, FileShare.Read))
                 using (var writer = new StreamWriter(fileStream))
                 {
+                    //TODO: Add the log level to the log file.
+                    //TODO: Add the eventId to the log file.
+                    //TODO: Add the category to the log file (or the loggers name).
+                    //TODO: Add the scope to the log file.
                     writer.WriteLine($"[{DateTime.Now}] {message}");
                 }
             }
             Trace.WriteLine(message);
         }
 
-
+        /// <summary>
+        /// This method is called when a log is being written. It writes the log to the log file and the trace. The TState
+        /// </summary>
+        /// <typeparam name="TState"></typeparam>
+        /// <param name="logLevel"></param>
+        /// <param name="eventId"></param>
+        /// <param name="state"></param>
+        /// <param name="exception"></param>
+        /// <param name="formatter"></param>
         public void Log<TState>(LogLevel logLevel, EventId eventId, TState state, Exception? exception, Func<TState, Exception?, string> formatter)
         {
             Log(formatter(state, exception));
