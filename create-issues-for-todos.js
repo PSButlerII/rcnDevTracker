@@ -39,20 +39,27 @@ async function createIssue (title, body) {
   }
 }
 
-function findTODOs (filePath) {
-  const content = fs.readFileSync(filePath, 'utf8')
-  const lines = content.split('\n')
+function findTODOs(filePath) {
+  const content = fs.readFileSync(filePath, 'utf8');
+  const lines = content.split('\n');
 
   lines.forEach((line, index) => {
-    if (line.includes('TODO')) {
-      const todoText = line.split('TODO:')[1].trim()
-      const title = `TODO: ${todoText}`
-      const body = `Found a TODO comment in [${filePath}] at line ${index + 1}: ${todoText}`
+      // Use a regular expression to find 'TODO' more flexibly
+      const match = line.match(/TODO:/i); // Case-insensitive match for 'TODO:'
+      if (match) {
+          // Ensure we actually have text after 'TODO:'
+          const splitIndex = match.index + match[0].length;
+          const todoText = line.substring(splitIndex).trim();
+          if (todoText) { // Check that todoText is not empty
+              const title = `TODO: ${todoText}`;
+              const body = `Found a TODO comment in [${filePath}] at line ${index + 1}: ${todoText}`;
 
-      createIssue(title, body).catch(console.error)
-    }
+              createIssue(title, body).catch(console.error);
+          }
+      }
   })
 }
+
 
 function scanDirectory (directory) {
   fs.readdirSync(directory, { withFileTypes: true }).forEach(dirent => {
