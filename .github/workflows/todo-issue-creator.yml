@@ -17,7 +17,9 @@ jobs:
       run: |
         pwd
         ls -la
-        
+    - name: Install Dependencies
+      run: npm install
+      
     - name: Scan for TODOs and create GitHub Issues
       env:
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
