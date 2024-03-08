@@ -90,8 +90,12 @@ function scanDirectory(directory, ignoreDirs = ['node_modules','dist','build','l
         return; // Skip this directory
       }
       scanDirectory(fullPath, ignoreDirs); // Recursively scan subdirectories
-    } else if (dirent.isFile() && dirent.name.endsWith('.js')) {
-      findTODOs(fullPath); // Only process .js files, adjust as needed
+    } else if (dirent.isFile()){
+      const fileExtensions = ['.js', '.cs', '.json', '.cshtml'];
+      const fileExtension = path.extname(dirent.name);
+      if (fileExtensions.includes(fileExtension)) {
+        findTODOs(fullPath); // Process the file if its extension matches
+      }
     }
   });
 }
