@@ -25,22 +25,38 @@ async function issueExists (title) {
   return issues.some(issue => issue.title === title)
 }
 
-async function createIssue (title, body) {
-  // Check if an issue with the same title already exists
-  const exists = await issueExists(title)
-  if (!exists) {
-    await await octokit.request('POST /repos/{owner}/{repo}/issues', {
-      owner,
-      repo,
-      title,
-      body,
-      labels: ['todo']
-    })
-    console.log(`Created issue: ${title}`)
-  } else {
-    console.log(`Issue already exists: ${title}`)
+const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
+
+async function createIssue(title, body) {
+  try {
+    const exists = await issueExists(title);
+    if (!exists) {
+      await octokit.request('POST /repos/{owner}/{repo}/issues', {
+        owner,
+        repo,
+        title,
+        body,
+        labels: ['todo']
+      });
+      console.log(`Created issue: ${title}`);
+    } else {
+      console.log(`Issue already exists: ${title}`);
+    }
+  } catch (error) {
+    if (error.status === 403 && error.response.headers['x-ratelimit-remaining'] === '0') {
+      // Extract rate limit reset time from the headers
+      const resetTime = parseInt(error.response.headers['x-ratelimit-reset']) * 1000; // Convert to milliseconds
+      const now = Date.now();
+      const waitTime = resetTime - now + 1000; // Add a 1 second buffer
+      console.log(`Rate limit exceeded. Waiting ${waitTime / 1000} seconds before retrying.`);
+      await sleep(waitTime); // Wait until the rate limit is reset
+      return createIssue(title, body); // Retry creating the issue
+    } else {
+      throw error; // Rethrow the error if it's not a rate limit issue
+    }
   }
 }
+
 
 function findTODOs(filePath) {
   const content = fs.readFileSync(filePath, 'utf8');
@@ -56,7 +72,7 @@ function findTODOs(filePath) {
           if (todoText) { // Check that todoText is not empty
               const title = `TODO: ${todoText}`;
               const body = `Found a TODO comment in [${filePath}] at line ${index + 1}: ${todoText}`;
-
+              console.log(`Body of issue: ${body}`)
               createIssue(title, body).catch(console.error);
           }
       }
