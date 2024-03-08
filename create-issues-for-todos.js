@@ -73,7 +73,7 @@ function findTODOs(filePath) {
               const title = `TODO: ${todoText}`;
               const body = `Found a TODO comment in [${filePath}] at line ${index + 1}: ${todoText}`;
               console.log(`Body of issue: ${body}`)
-              // createIssue(title, body).catch(console.error);
+              createIssue(title, body).catch(console.error);
           }
       }
   })
