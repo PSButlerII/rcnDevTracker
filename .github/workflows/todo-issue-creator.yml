@@ -24,6 +24,10 @@ jobs:
       run: |
          pwd
          
+    - name: List directory structure
+      run: |
+        ls -Rl
+
     - name: Scan for TODOs and create GitHub Issues
       env:
         GITHUB_TOKEN: ${{ secrets.For_creating_Issues }}
