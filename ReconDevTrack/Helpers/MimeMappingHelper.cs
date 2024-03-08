@@ -7,6 +7,7 @@ namespace ReconDevTrack.Helpers
     {
         static public string GetMimeType(string fileExtension)
         {
+            //TODO: Add more mime types
                 var mimeTypes = new Dictionary<string, string>()
                 {
                     { ".txt", "text/plain" },
