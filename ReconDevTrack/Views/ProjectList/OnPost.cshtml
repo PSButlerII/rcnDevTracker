@@ -1,0 +1,56 @@
+﻿@using ReconDevTrack.Extentions;
+@model ReconDevTrack.Models.ProjectEntryForm
+
+@{
+    ViewData["Title"] = "OnPost";
+}
+<script src="/path/to/jquery-ui.min.js"></script>
+<script>
+    $(document).ready(function () {
+        $('#ProjectDueDate').datepicker();
+    });
+</script>
+<h1>OnPost</h1>
+
+<h4>ProjectEntryForm</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="OnPost">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+       
+            <div class="form-group">
+                <label asp-for="ProjectName" class="control-label"></label>
+                <input asp-for="ProjectName" class="form-control" />
+                <span asp-validation-for="ProjectName" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ProjectDescription" class="control-label"></label>
+                <input asp-for="ProjectDescription" class="form-control" />
+                <span asp-validation-for="ProjectDescription" class="text-danger"></span>
+            </div>
+             <div class="form-group">
+            @Html.Label("Project Type")
+                @Html.DropDownListFor(m => m.ProjectType, new List<SelectListItem>(Enum.GetValues(typeof(ProjectEnums.projectType)).OfType<ProjectEnums.projectType>().Select(e => new SelectListItem { Text = e.ToString(), Value = e.ToString() })), "-- Select Project Type --", new { @class = "form-control-sm"})
+        </div>
+           
+             <div class="form-group" title="ProjectDueDate">
+                @Html.LabelFor(m=>m.ProjectDueDate)
+                @Html.TextBoxFor(m => m.ProjectDueDate, new { @class = "form-control-sm", @type = "Date"})
+        </div>
+          
+            
+            <div class="form-group">
+                <input type="submit" value="Create" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="OnPost">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

@@ -1,0 +1,45 @@
+﻿.card-container {
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: column; /* Ensures cards are organized in rows */
+    justify-content:space-evenly;
+    height:930px; /* Set the height you want for the container */
+    width: 100%; /* Set the width you want for the container */
+    overflow: auto; /* Add overflow auto to enable scrolling */
+    position: relative; /* Relative positioning so the container is self-contained */
+    /* You can also add some padding and margin values if you need space around the cards */
+    margin:  auto; /* This centers the container, optional */
+    text-align: justify; /* This centers the cards, optional */
+}
+
+.card {
+    box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2);
+    margin: 10px;
+    width: 390px;
+    border-radius: 5px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    background-color: #F8F8F8; /* A light grey color for the card's background */
+}
+
+.card-content .project-name {
+    background-color: #007BFF; /* A blue color for the project name area */
+    color: #FFFFFF; /* White color for the text inside the project name area */
+    padding: 10px; /* Some padding to give space around the text */
+}
+
+.card-content p {
+    padding: 1px; /* Some padding to give space around the other fields */
+    color: #333333; /* A dark grey color for the text of other fields */
+}
+
+.card-footer {
+    background-color: #F0F0F0; /* A darker grey color for the footer */
+    padding: 10px; /* Some padding to give space around the footer content */
+}
+
+
+.modal-dialog {
+    position: fixed;
+}

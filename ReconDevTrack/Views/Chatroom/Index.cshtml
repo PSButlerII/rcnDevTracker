@@ -1,0 +1,56 @@
+﻿@using Microsoft.AspNetCore.Identity;
+@using ReconDevTrack.Areas.Identity.Data;
+@using System.Security.Claims;
+
+@model ReconDevTrack.Models.ChatViewModel
+
+<head>
+   
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/5.0.11/signalr.min.js"></script>
+    @*<script src="~/js/chat.js"></script>*@
+</head>
+
+<body data-fullname="@Model.user.UserName" data-room="@Model.RoomState.Room" data-user-id="@Model.user.Id">
+    <div class="container">
+        <ul id="messagesList"></ul>
+<div>
+    
+</div>
+        <form id="messageForm">
+            <div class="input-group">
+
+                <input type="text" id="messageInput" class="form-control" placeholder="Type your message...">
+               @* <h2>From the UserConnection: @Model.UserConnection.RoomState.RoomStateId</h2>
+                <h2>from the room state: @Model.RoomState.RoomStateId</h2>*@
+                
+                <video id="localVideo" autoplay muted></video>
+                <video id="remoteVideo" autoplay></video>
+                <div>
+                    <select id="usersDropdown">
+                        <!-- Options will be populated dynamically -->
+                    </select>
+                    <button id="inviteSelectedUser" type="button">Invite</button>
+
+                    <button id="toggleInUse">Set Room In Use</button>
+                </div>
+
+                <div class="input-group-append">
+                    <button class="btn btn-primary" type="submit">Send</button>
+                    
+                        <button id="startCallButton" type="button">Start Call</button>
+                        <button id="endCallButton" type="button">End Call</button>
+                        <button id="leaveChatButton" class="btn btn-secondary" type="button">Leave Chat</button>                
+                </div>
+            </div>
+        </form>
+    </div>
+</body>
+
+
+
+<script>
+    var userModel = @Html.Raw(Json.Serialize(Model.user));
+    var roomStateModel = @Html.Raw(Json.Serialize(Model.RoomState));
+    var userConnectionModel = @Html.Raw(Json.Serialize(Model.UserConnection));
+   
+</script>

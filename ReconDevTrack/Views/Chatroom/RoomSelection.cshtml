@@ -1,0 +1,49 @@
+﻿@using Microsoft.AspNetCore.Identity;
+@using ReconDevTrack.Areas.Identity.Data;
+@using ReconDevTrack.Extentions;
+
+@inject UserManager<ReconDevTrackUser> userManager
+
+@model ReconDevTrack.Pages.RoomSelectionModel
+
+<h1>Room Selection</h1>
+
+<!-- Notifications for join requests -->
+<div id="joinRequests">
+    <!-- This will be populated dynamically using JS when someone requests to join -->
+</div>
+
+<p>Welcome, @userManager.GetUserName(User)! Your last name is @userManager.GetUserAsync(User).Result.LastName</p>
+@* 
+<!-- Add an "In Use" toggle button -->
+<div class="form-check form-switch">
+    <input class="form-check form-switch" type="checkbox" id="inUseToggle" />
+    <label class="form-check-label" for="inUseToggle">In Use</label>
+    </div> *@
+
+
+
+<form method="post" asp-action="JoinRoom">
+    <label for="roomSelect">Select a room:</label>
+    <div class="form-group" id="RoomTypedropdown">
+        @Html.Label("Room Type")
+        @Html.DropDownListFor(m => m.SelectedRoom, new List<SelectListItem>(Enum.GetValues(typeof(ProjectEnums.RoomType)).OfType<ProjectEnums.RoomType>()
+        .Select(e => new SelectListItem { Text = e.ToString(), Value = e.ToString() })),
+        "-- Select a room --", new { @class = "form-control-sm", @id = "selectedRoomDropdown"})
+    </div>
+    <br />
+    <br />
+    <input type="hidden" name="room" value="@Model.SelectedRoom" />
+    <input type="hidden" name="lastName" value="@userManager.GetUserAsync(User).Result.LastName" />
+    <input type="submit" value="Join Room" id="joinRoomButton" />
+</form>
+@* <script>
+    document.addEventListener("DOMContentLoaded", function () {
+        var roomSelect = document.getElementById("selectedRoomDropdown");
+        var hiddenRoomInput = document.getElementsByName("room")[0];
+
+        roomSelect.addEventListener("change", function () {
+            hiddenRoomInput.value = this.value;
+        });
+    });
+</script> *@

@@ -1,0 +1,84 @@
+﻿@using Microsoft.AspNetCore.Identity;
+@using ReconDevTrack.Areas.Identity.Data;
+@using ReconDevTrack.Extentions;
+
+@model ReconDevTrack.Models.ProjectEntryForm
+
+@{
+    ViewData["Title"] = "Research Request";
+}
+@{
+    Layout = "..\\Shared\\_Layout.cshtml";
+}
+<link rel="stylesheet" href="~/css/project-entry-form.css" />
+
+<h1>@ViewData["Title"]</h1>
+
+@inject UserManager<ReconDevTrackUser> _userManager
+ @{
+    var user = await _userManager.GetUserAsync(User);
+    var userId = user.Id;
+    var username = user.UserName;  
+    var owner = user.Email;
+    }
+<hr />
+<div class="container">
+    <div class="row">
+        <div class="col-md-4">
+            <div class="col-md-4">
+        <form asp-action="Index">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            
+            <div class="form-group">
+                <label asp-for="UserId" class="control-label" hidden="true">"@userId"</label>
+                <input type="hidden" asp-for="UserId" value="@userId" />
+            </div>
+
+            <div class="form-group">
+                <label asp-for="ProjectOwner" class="control-label" hidden="true">"@username"</label>
+                <input type="hidden" asp-for="ProjectOwner" value="@username" />
+            </div>
+
+            <div class="form-group" id="projectTypedropdown">
+                @Html.Label("ProjectType")
+                @Html.DropDownListFor(m => m.ProjectType, new List<SelectListItem>(Enum.GetValues(typeof(ProjectEnums.projectType)).OfType<ProjectEnums.projectType>().Select(e => new SelectListItem { Text = e.ToString(), Value = e.ToString() })), "-- Select Project Type --", new { @class = "form-control-sm"})
+            </div>
+
+            <div class="form-group" title="ProjectDueDate">
+                @Html.LabelFor(m=>m.ProjectDueDate)
+                @Html.TextBoxFor(m => m.ProjectDueDate, new { @class = "form-control-sm", @type = "Date"})
+            </div>
+
+            <div class="form-group" id="projectNamefield">
+                <label asp-for="ProjectName" class="control-label"></label>
+                <input asp-for="ProjectName" class="form-control" />
+                <span asp-validation-for="ProjectName" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="ProjectDescription" class="control-label"></label>
+                <textarea asp-for="ProjectDescription" class="form-control-lg"></textarea>
+                <span asp-validation-for="ProjectDescription" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                        <label asp-for="ProjectOwner" class="control-label" class="control-label" hidden="true"></label>
+                        <input type="hidden" asp-for="ProjectOwner" value="@owner" />
+            </div>
+            
+            <div class="form-group">
+                <input type="submit" value="Create" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+        </div>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Details">Go to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

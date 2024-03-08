@@ -1,0 +1,80 @@
+﻿@model ReconDevTrack.Models.ProjectFilesViewModel
+@section Scripts {
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.5.0/js/bootstrap.min.js"></script>
+    <link rel="stylesheet" href="~/css/Files-page.css" />
+}
+@{
+    Layout = "..\\Shared\\_Layout.cshtml";
+}
+<h2>@Model.ProjectName - Files</h2>
+@if (Model.Files.Any())
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>File Name</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var file in Model.Files)
+            {
+                <tr>
+                    <td>@file.FileName</td>
+                    <td>
+                        <div class="btn-group">
+                            <a asp-controller="ProjectFiles" asp-action="DownloadFile" asp-route-projectId="@file.ProjectId" asp-route-fileId="@file.Id" asp-route-remotePath="@file.RemotePath" asp-route-filePath="@file.FolderName" asp-route-fileName="@file.FileName" class="btn btn-primary">Download</a>
+                            <button type="button" class="btn btn-primary dropdown-toggle dropdown-toggle-split" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                <span class="sr-only"></span>
+                            </button>
+                            <div class="dropdown-menu">
+                                <a asp-controller="ProjectFiles" asp-action="UpdateFile"  asp-route-objectName="@file.FolderName" asp-route-projectId="@Model.ProjectId" class="dropdown-item">Update</a>
+
+                                <a asp-controller="ProjectFiles" asp-action="Delete" asp-route-projectId="@Model.ProjectId" asp-route-fileId="@file.Id" class="dropdown-item">Delete</a>
+
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <p>No files available.</p>
+}
+
+<div class="mt-3">
+    <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#uploadFileModal">Upload File</button>
+</div>
+<!-- Upload File Modal -->
+<div class="modal fade" id="uploadFileModal" tabindex="-1" role="dialog" aria-labelledby="uploadFileModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <form asp-controller="ProjectFiles" asp-action="UploadFile" asp-route-bucketName="@Model.FolderName" asp-route-projectId="@Model.ProjectId" enctype="multipart/form-data">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="uploadFileModalLabel">Upload File</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="fileInput">File</label>
+                        <input type="file" class="form-control-file" id="fileInput" name="file">
+                        <input type="hidden" name="FolderName" value="@Model.FolderName">
+                        <input type="hidden" name="projectId" value="@Model.ProjectId">
+                        <input type="hidden" name="projectName" value="@Model.ProjectName">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Upload</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

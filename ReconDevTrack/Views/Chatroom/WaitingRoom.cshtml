@@ -1,0 +1,56 @@
+﻿@{
+    // Create a list of WaitingRoomModel objects if the model is not already of type List<WaitingRoomModel>
+    List<WaitingRoomModel> waitingRoomList = Model as List<WaitingRoomModel>;
+    
+    // If the model is not of type List<WaitingRoomModel>, create a new list and add the model to it    
+    if (waitingRoomList == null)
+    {
+        waitingRoomList = new List<WaitingRoomModel>();
+        waitingRoomList.Add(Model);
+    }
+}
+
+<h2>Waiting Room</h2>
+
+@if (waitingRoomList == null || waitingRoomList.Count == 0)
+{
+    <p>No users are currently waiting.</p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Username</th>
+                <th>Email</th>
+                <th>Room</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var user in waitingRoomList)            
+            {
+                @foreach (var room in waitingRoomList)
+                {
+                <tr>
+                    <td>@user.User.UserName</td>
+                    <td>@user.User.Email</td>
+                    <td>@room.Room</td>
+                    <td>
+                        <button id="requestToJoinBtn" class="btn btn-primary" data-user-id="@user.User.Id" data-room="@room.Room" >Request to join</button>
+                        <button id="leaveWaitingRoomBtn" class="btn btn-danger" data-user-id="@user.User.Id" data-room="@room.Room" >Leave Waiting Room</button>
+                    </td>
+                </tr>
+            }
+            }
+        </tbody>
+    </table>
+}
+
+@section scripts { 
+    <script>
+        // Serialize the waitingRoomList and store it in a script tag
+        window.waitingRoomData = @Html.Raw(Json.Serialize(waitingRoomList));
+        // var waitingRoomUserList = @Html.Raw(Json.Serialize(waitingRoomList));
+        // 
+    </script>
+}

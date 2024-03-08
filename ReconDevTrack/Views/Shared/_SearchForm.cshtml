@@ -1,0 +1,181 @@
+﻿@using static ReconDevTrack.Extentions.ProjectEnums;
+@model IEnumerable<ReconDevTrack.Models.ProjectEntryForm>
+
+@{
+    ViewData["Title"] = "Search Query";
+}
+
+<h1>Search</h1>
+
+<h4>ProjectEntryForm</h4>
+<hr />
+
+create a form using telerik kendo to search for projects
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@*<tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @item.UserId
+            </td>
+            <td>
+                @item.ProjectId
+            <td>
+                @item.ProjectName
+            </td>
+            <td>
+                @item.ProjectDescription
+            </td>
+            <td>
+                @item.ProjectType
+            </td>
+            <td>
+                @item.ProjectPriority
+            </td>
+            <td>
+                @item.ProjectStatus
+            </td>
+            <td>
+                @item.ProjectOwner
+            </td>
+            <td>
+                @item.ProjectManager
+            </td>
+            <td>
+                @item.ProjectDeveloper
+            </td>
+            <td>
+                @item.ProjectCreatedBy
+            </td>
+            <td>
+                    @item.ProjectTester
+            </td>
+            <td>
+                    @item.ProjectCreatedDate
+            </td>
+            <td>
+                    @item.ProjectModifiedBy
+            </td>
+            <td>
+                    @item.ProjectModifiedDate
+            </td>
+            <td>
+                    @item.ProjectStartDate
+            </td>
+            <td>
+                    @item.ProjectEndDate
+            </td>
+            <td>
+                    @item.ProjectDueDate
+            </td>
+            <td>
+                    @item.ProjectNotes
+            </td>
+
+            <td></td>
+        </tr>
+
+
+<div>
+    <form method="post" asp-controller="ProjectListController" asp-action="Search">
+
+        <div class="form-group">
+            <label asp-for="@item.UserId"></label>
+                    <input asp-for="@item.UserId" class="form-control" />
+        </div>
+        <div class="form-group">
+                    <label asp-for="@item.ProjectId"></label>
+                    <input asp-for="@item.ProjectId" class="form-control" />
+        </div>
+        <div class="form-group">
+                    <label asp-for="@item.ProjectName"></label>
+                    <input asp-for="@item.ProjectName" class="form-control" />
+        </div>
+        <div class="form-group">
+                    <label asp-for="@item.ProjectDescription"></label>
+                    <input asp-for="@item.ProjectDescription" class="form-control" />
+        </div>
+        <div class="form-group">
+                    <label asp-for="@item.ProjectType"></label>
+                    <input asp-for="@item.ProjectType" class="form-control" />
+        </div>
+        <div class="form-group">
+                    <label asp-for="@item.ProjectPriority"></label>
+                    <input asp-for="@item.ProjectPriority" class="form-control" />
+        </div>
+        <div class="form-group">
+                    <label asp-for="@item.ProjectStatus"></label>
+                    <input asp-for="@item.ProjectStatus" class="form-control" />
+        </div>
+        <div class="form-group">
+                    <label asp-for="@item.ProjectOwner"></label>
+                    <input asp-for="@item.ProjectOwner" class="form-control" />
+        </div>
+        <div class="form-group">
+                    <label asp-for="@item.ProjectManager"></label>
+                    <input asp-for="@item.ProjectManager" class="form-control" />
+        </div>
+        <div class=" form-group">
+                    <label asp-for="@item.ProjectDeveloper"></label>
+                    <input asp-for="@item.ProjectDeveloper" class="form-control" />
+        </div>
+        <div class="form-group">
+                    <label asp-for="@item.ProjectCreatedBy"></label>
+                    <input asp-for="@item.ProjectCreatedBy" class="form-control" />
+        </div>
+        <div class="form-group">
+                    <label asp-for="@item.ProjectTester"></label>
+                    <input asp-for="@item.ProjectTester" class="form-control" />
+        </div>
+        <div class="form-group">
+                    <label asp-for="@item.ProjectCreatedDate"></label>
+                    <input asp-for="@item.ProjectCreatedDate" class="form-control" />
+        </div>
+        <div class="form-group">
+                    <label asp-for="@item.ProjectModifiedBy"></label>
+                    <input asp-for="@item.ProjectModifiedBy" class="form-control" />
+        </div>
+        <div class="form-group">
+                    <label asp-for="@item.ProjectModifiedDate"></label>
+                    <input asp-for="@item.ProjectModifiedDate" class="form-control" />
+        </div>
+        <div class="form-group">
+                    <label asp-for="@item.ProjectStartDate"></label>
+                    <input asp-for="@item.ProjectStartDate" class="form-control" />
+        </div>
+        <div class="form-group">
+                    <label asp-for="@item.ProjectEndDate"></label>
+                    <input asp-for="@item.ProjectEndDate" class="form-control" />
+        </div>
+        <div class="form-group">
+                    <label asp-for="@item.ProjectDueDate"></label>
+                    <input asp-for="@item.ProjectDueDate" class="form-control" />
+        </div>
+        <div class="form-group">
+                    <label asp-for="@item.ProjectNotes"></label>
+                    <input asp-for="@item.ProjectNotes" class="form-control" />
+        </div>
+        <button type="submit" class="btn btn-primary">Search</button>
+    </form>
+</div>
+    }
+</tbody>*@

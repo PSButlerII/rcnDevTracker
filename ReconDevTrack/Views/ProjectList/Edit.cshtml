@@ -1,0 +1,139 @@
+﻿@using static ReconDevTrack.Extentions.ProjectEnums;
+@model ReconDevTrack.Models.ProjectEntryForm
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<h1>Edit</h1>
+
+<h4>ProjectEntryForm</h4>
+<hr />
+<div class="row">
+
+    <div class="col-md-4">
+
+         @using (Html.BeginForm("Edit", "ProjectList", FormMethod.Post))
+            {
+                @Html.HiddenFor(h => @Model.ProjectId);
+            @Html.HiddenFor(h => @Model.UserId);                
+           @Html.AntiForgeryToken();
+           
+            <div class="form-group">
+                <label asp-for="ProjectName" class="control-label"></label>
+                @Html.TextBoxFor(m => m.ProjectName, new { @class = "form-control" })
+                <span asp-validation-for="ProjectName" class="text-danger"></span>
+            </div>
+                
+            <div class="form-group">
+                <label asp-for="ProjectDescription" class="control-label"></label>
+                @Html.TextBoxFor(m => m.ProjectDescription, new { @class = "form-control" })
+                <span asp-validation-for="ProjectDescription" class="text-danger"></span>
+            </div>
+            
+            <div class="form-group">
+                @Html.Label("Project Type")
+                @Html.DropDownListFor(m => m.ProjectType, new List<SelectListItem>(Enum.GetValues(typeof(projectType)).OfType<projectType>().Select(e => new SelectListItem { Text = e.ToString(), Value = e.ToString() })), "-- Select Project Type --", new { @class = "form-control-sm"})
+            </div>
+            
+            <div class="form-group">
+                @Html.Label("Project Status")
+                @Html.DropDownListFor(m => m.ProjectStatus, new List<SelectListItem>(Enum.GetValues(typeof(projectStatus)).OfType<projectStatus>().Select(e => new SelectListItem { Text = e.ToString(), Value = e.ToString() })), "-- Select Project Stauts --", new { @class = "form-control-sm"})
+            </div>
+            
+            <div class="form-group">
+                @Html.Label("Project Priority")
+                @Html.DropDownListFor(m => m.ProjectPriority, new List<SelectListItem>(Enum.GetValues(typeof(projectPriority)).OfType<projectPriority>().Select(e => new SelectListItem { Text = e.ToString(), Value = e.ToString() })), "-- Select Project Priority --", new { @class = "form-control-sm"})
+            </div>
+            
+            <div class="form-group">
+                <label asp-for="ProjectOwner" class="control-label"></label>
+                @Html.TextBoxFor(m => m.ProjectOwner, new { @class = "form-control" })
+                <span asp-validation-for="ProjectOwner" class="text-danger"></span>
+            </div>
+            
+            <div class="form-group">
+                <label asp-for="ProjectManager" class="control-label"></label>
+                @Html.TextBoxFor(m => m.ProjectManager, new { @class = "form-control" })
+                <span asp-validation-for="ProjectManager" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="ProjectCreatedBy" class="control-label"></label>
+                @Html.TextBoxFor(m => m.ProjectCreatedBy, new { @class = "form-control" })
+                <span asp-validation-for="ProjectCreatedBy" class="text-danger"></span>
+            </div>
+            
+            <div class="form-group">
+                <label asp-for="ProjectTester" class="control-label"></label>
+                @Html.TextBoxFor(m => m.ProjectTester, new { @class = "form-control" })
+                <span asp-validation-for="ProjectTester" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="ProjectCreatedDate" class="control-label"></label>
+                @Html.TextBoxFor(m => m.ProjectCreatedDate, new { @class = "form-control" })
+                <span asp-validation-for="ProjectCreatedDate" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="ProjectModifiedBy" class="control-label"></label>
+                @Html.TextBoxFor(m => m.ProjectModifiedBy, new { @class = "form-control" })
+                <span asp-validation-for="ProjectModifiedBy" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="ProjectModifiedDate" class="control-label"></label>
+                @Html.TextBoxFor(m => m.ProjectModifiedDate, new { @class = "form-control" })
+                <span asp-validation-for="ProjectModifiedDate" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="ProjectStartDate" class="control-label"></label>
+                @Html.TextBoxFor(m => m.ProjectStartDate, new { @class = "form-control" })
+                <span asp-validation-for="ProjectStartDate" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="ProjectEndDate" class="control-label"></label>
+                @Html.TextBoxFor(m => m.ProjectEndDate, new { @class = "form-control" })
+                <span asp-validation-for="ProjectEndDate" class="text-danger"></span>
+            </div> 
+
+            <div class="form-group">
+                <label asp-for="ProjectDeveloper" class="control-label"></label>
+                @Html.TextBoxFor(m => m.ProjectDeveloper, new { @class = "form-control" })
+                <span asp-validation-for="ProjectDeveloper" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="ProjectDueDate" class="control-label"></label>
+                @Html.TextBoxFor(m => m.ProjectDueDate, new { @class = "form-control" })
+                <span asp-validation-for="ProjectDueDate" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="ProjectNotes" class="control-label"></label>
+                @Html.TextBoxFor(m => m.ProjectNotes, new { @class = "form-control" })
+                <span asp-validation-for="ProjectNotes" class="text-danger"></span>
+            </div>
+
+            <hr class="my-4">
+            
+            <div class="form-group">
+            <input type = "submit" value="Edit" action="Post" class="btn btn-primary" />
+            </div>
+            
+         } 
+        
+    </div>
+    
+</div>
+
+<div>
+    <a asp-action="Details">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

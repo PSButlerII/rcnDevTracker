@@ -1,0 +1,47 @@
+﻿body {
+    background-image: url('../images/pulse.svg');
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+.display-4{
+    color:dimgrey;
+    font-size: 5em;
+    font-weight: bold;
+    text-shadow: 4px 4px 6px #000000;
+ 
+
+}
+
+.slogan {
+    color: dimgrey;
+    font-size: 2em;
+    font-weight: bold;
+    text-shadow: 2px 2px 4px #000000;
+}
+@media (max-width: 768px) {
+    .display-4 {
+        font-size: 3em;
+    }
+
+    .slogan {
+        font-size: 1.5em;
+    }
+
+    body {
+        background-size: auto;
+    }
+}
+/*linear-gradient(to bottom, #f5f5f5, #1E90FF)*/
+
+/*
+need a list of colors to use for the background gradient in hex format please.
+
+
+*/
+
+
+
+

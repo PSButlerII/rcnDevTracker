@@ -1,0 +1,58 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+    ViewData["Title"] = "Request Form";
+    
+}
+@model ReconDevTrack.Models.ProjectEntryForm
+<script src="/path/to/jquery-ui.min.js"></script>
+<script>
+    $(document).ready(function () {
+        $('#ProjectDueDate').datepicker();
+    });
+</script>
+
+<div class="text-center">
+    <h1> @ViewData["Title"]</h1>
+    @using (Html.BeginForm("Details", "ProjectListController", FormMethod.Post))
+    {
+        <div class="form-group align-right">
+            @Html.Label("Project Id")
+            @Html.DisplayFor(m =>m.ProjectId, new{@class = "form-control", @readonly = "readonly"})
+        </div>
+
+        <div class="form-group align-right">
+            @Html.Label("User Id")
+            @Html.DisplayFor(m =>m.UserId, new{@class = "form-control", @readonly = "readonly"})
+        </div>
+
+        <div class="form-group">
+            @Html.Label("Project Type")
+            @Html.DropDownListFor(m => m.projectType, new List<SelectListItem>(Enum.GetValues(typeof(ProjectType)).OfType<ProjectType>().Select(e => new SelectListItem { Text = e.ToString(), Value = e.ToString() })), "-- Select Project Type --", new { @class = "form-control-sm"})
+        </div>
+
+        <div class="form-group align-right">
+            @Html.Label("Project Name")
+            @Html.TextBoxFor(m => m.ProjectName, new { @class = "form-control-sm" })
+        </div>
+
+        <div class="form-group" title="ProjectDueDate">
+            @Html.LabelFor(m=>m.ProjectDueDate)
+            @Html.TextBoxFor(m => m.ProjectDueDate, new { @class = "form-control-sm", @type = "Date"})
+        </div>
+
+        <div class="form-group">
+            @Html.Label("Project Description")
+            @Html.TextBoxFor(m => m.ProjectDescription, new { @class = "form-control-lg" })
+        </div>
+        
+        
+        <button type="submit" class="btn btn-primary">Submit</button>
+
+
+    }
+
+</div>
+
+

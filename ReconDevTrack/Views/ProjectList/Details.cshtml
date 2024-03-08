@@ -1,0 +1,218 @@
+﻿@using Microsoft.AspNetCore.Identity;
+@using ReconDevTrack.Areas.Identity.Data;
+@using System.Security.Claims;
+
+@model IEnumerable<ReconDevTrack.Models.ProjectEntryForm>
+
+@{
+    ViewData["Title"] = "Details";
+}
+@{
+    Layout = "..\\Shared\\_Layout.cshtml";
+}
+@inject UserManager<ReconDevTrackUser> _userManager
+@{
+    var user = await _userManager.GetUserAsync(User);
+    var userId = user.Id;
+    var username = user.UserName;
+    var owner = user.Email;
+}
+<link rel="stylesheet" href="~/css/project-details.css" />
+<style>
+</style>
+<h1>Details</h1>
+
+<p>
+    <a asp-action="Index">Project Request Form</a>
+</p>
+<div class="card-container">
+
+    @foreach (var item in Model)
+    {
+        <div class="card">
+            <div class="card-content">
+                <div class="project-name">
+                    <h2>
+                        <strong>@Html.DisplayNameFor(model => model.ProjectName)</strong>
+                    </h2>
+                    <h3>
+                        @Html.DisplayFor(modelItem => item.ProjectName)
+                    </h3>
+                </div>
+                <p>
+                    <strong>@Html.DisplayNameFor(model => model.ProjectDescription):</strong>
+                    <span class="project-description-summary" title="@item.ProjectDescription">
+
+                        <a href="#" class="read-more-link">Read More</a>
+                    </span>
+                    <span class="project-description-full visually-hidden">
+                        @Html.DisplayFor(modelItem => item.ProjectDescription)
+                    </span>
+                </p>
+                <p>
+                    <strong>@Html.DisplayNameFor(model => model.ProjectPriority):</strong>
+                    @Html.DisplayFor(modelItem => item.ProjectPriority)
+                </p>
+                <p>
+                    <strong>@Html.DisplayNameFor(model => model.ProjectType):</strong>
+                    @Html.DisplayFor(modelItem => item.ProjectType)
+                </p>
+                <p>
+                    <strong>@Html.DisplayNameFor(model => model.ProjectStatus):</strong>
+                    @Html.DisplayFor(modelItem => item.ProjectStatus)
+                </p>
+                <p>
+                    <strong>@Html.DisplayNameFor(model => model.ProjectOwner):</strong>
+                    @Html.DisplayFor(modelItem => item.ProjectOwner)
+                </p>
+                <p>
+                    <strong>@Html.DisplayNameFor(model => model.ProjectManager):</strong>
+                    @Html.DisplayFor(modelItem => item.ProjectManager)
+                </p>
+                <p>
+                    <strong>@Html.DisplayNameFor(model => model.ProjectDeveloper):</strong>
+                    @Html.DisplayFor(modelItem => item.ProjectDeveloper)
+                </p>
+                <p>
+                    <strong>@Html.DisplayNameFor(model => model.ProjectCreatedBy):</strong>
+                    @Html.DisplayFor(modelItem => item.ProjectCreatedBy)
+                </p>
+                <p>
+                    <strong>@Html.DisplayNameFor(model => model.ProjectTester):</strong>
+                    @Html.DisplayFor(modelItem => item.ProjectTester)
+                </p>
+                <p>
+                    <strong>@Html.DisplayNameFor(model => model.ProjectCreatedDate):</strong>
+                    @Html.DisplayFor(modelItem => item.ProjectCreatedDate)
+                </p>
+                <p>
+                    <strong>@Html.DisplayNameFor(model => model.ProjectModifiedBy):</strong>
+                    @Html.DisplayFor(modelItem => item.ProjectModifiedBy)
+                </p>
+                <p>
+                    <strong>@Html.DisplayNameFor(model => model.ProjectModifiedDate):</strong>
+                    @Html.DisplayFor(modelItem => item.ProjectModifiedDate)
+                </p>
+                <p>
+                    <strong>@Html.DisplayNameFor(model => model.ProjectStartDate):</strong>
+                    @Html.DisplayFor(modelItem => item.ProjectStartDate)
+                </p>
+                <p>
+                    <strong>@Html.DisplayNameFor(model => model.ProjectEndDate):</strong>
+                    @Html.DisplayFor(modelItem => item.ProjectEndDate)
+                </p>
+                <p>
+                    <strong>@Html.DisplayNameFor(model => model.ProjectDueDate):</strong>
+                    @Html.DisplayFor(modelItem => item.ProjectDueDate)
+                </p>
+                <p title="@item.ProjectNotes">
+                    <strong>@Html.DisplayNameFor(model => model.ProjectNotes):</strong>
+                    <span class="project-notes-summary" title="@item.ProjectNotes">
+
+                        <a href="#" class="project-notes-link">NOTES</a>
+                    </span>
+                    <span class="project-notes-full visually-hidden">
+                        @Html.DisplayFor(modelItem => item.ProjectNotes)
+                    </span>
+                </p>          
+                <p>
+                    <a asp-controller="ProjectFiles" asp-action="Files" asp-route-id="@item.ProjectId">Files</a>|
+                    <a asp-controller="ProjectFiles" asp-action="OpenDocumentEditor" asp-route-id="@item.ProjectId">Open Project</a>|
+
+                </p>
+                <p>
+                    <a asp-controller="ShopServicesService" asp-action="GetAllProduct">Shop Services</a>
+                    @Html.DisplayFor(modelItem => item.ShopService)
+                </p>
+            </div>
+            <div class="card-footer">
+                <a asp-action="Edit" asp-route-id="@item.ProjectId">Edit</a> |
+                <a asp-action="Delete" asp-route-id="@item.ProjectId">Delete</a>|
+            </div>
+        </div>
+    }
+
+</div>
+
+
+<div class="modal fade" id="project-description-modal" tabindex="-1" role="dialog" aria-labelledby="project-description-modal-label" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="project-description-modal-label">Project Description</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p id="project-description-modal-text"></p>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="modal fade" id="project-notes-modal" tabindex="-1" role="dialog" aria-labelledby="project-notes-modal-label" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="project-notes-modal-label">Project Notes</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p id="project-notes-modal-text"></p>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts{
+    <!--jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+
+    <!-- Popper.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script>
+
+    <!-- Bootstrap JS -->
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+    <!-- DataTables CSS -->
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.11.5/css/dataTables.bootstrap4.min.css" />
+
+    <!-- DataTables JS -->
+    <script type="text/javascript" src="https://cdn.datatables.net/1.11.5/js/jquery.dataTables.min.js"></script>
+    <script type="text/javascript" src="https://cdn.datatables.net/1.11.5/js/dataTables.bootstrap4.min.js"></script>
+
+    <!-- DataTables Buttons CSS -->
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/buttons/2.2.2/css/buttons.dataTables.min.css" />
+
+    <!-- DataTables Buttons JS and its dependencies -->
+    <script type="text/javascript" src="https://cdn.datatables.net/buttons/2.2.2/js/dataTables.buttons.min.js"></script>
+    <script type="text/javascript" src="https://cdn.datatables.net/buttons/2.2.2/js/buttons.colVis.min.js"></script>
+
+
+    <script>
+        $(document).ready(function () {
+            $('.project-notes-link').click(function (e) {
+                e.preventDefault();
+                let fullNotes = $(this).closest('p').find('.project-notes-full').text().trim();
+                $('#project-notes-modal-text').text(fullNotes);
+                $('#project-notes-modal').modal('show');
+            });
+
+
+            $('.close').on('click', function () {
+                $('#project-notes-modal').modal('hide');
+            });
+        });
+
+    </script>
+    <script src="~/js/project-details.js"></script>
+
+}
+

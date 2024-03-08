@@ -1,0 +1,39 @@
+﻿@model IEnumerable<CartItem>
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>Cart</title>
+</head>
+<body>
+    <h3>Cart Page</h3>
+    <table cellpadding="2" cellspacing="2" border="1">
+        <tr>
+            <th>Option</th>
+            <th>Id</th>
+            <th>Name</th>
+            <th>Price</th>
+            <th>Quantity</th>
+            <th>Sub Total</th>
+        </tr>
+        @foreach (CartItem item in Model)
+        {
+            <tr>
+                <td><a asp-action="Remove" asp-controller="Cart" asp-route-id="@item.ShopService.ShopServiceId">Remove</a></td>
+                <td>@item.ShopService.ShopServiceId</td>
+                <td>@item.ShopService.ServiceName</td>
+                <td>@item.ShopService.Price</td>
+                <td>@item.Quantity</td>
+                <td>@(item.ShopService.Price * item.Quantity)</td>
+            </tr>
+        }
+        <tr>
+            <td align="right" colspan="5">Sum</td>
+            <td>@Model.Sum(item => item.ShopService.Price * item.Quantity)</td>
+        </tr>
+    </table>
+    <br>
+    <a asp-action="GetAllProduct" asp-controller="ShopServicesService">Continue Shopping</a>
+</body>
+</html>
