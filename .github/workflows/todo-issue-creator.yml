@@ -22,7 +22,7 @@ jobs:
       
     - name: Scan for TODOs and create GitHub Issues
       env:
-        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        GITHUB_TOKEN: ${{ secrets.TODOget }}
         GITHUB_REPOSITORY: ${{ github.repository }}
       run: |
         node create-issues-for-todos.js
