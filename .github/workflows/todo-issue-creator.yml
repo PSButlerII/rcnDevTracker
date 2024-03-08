@@ -17,8 +17,8 @@ jobs:
       run: |
         pwd
         ls -la
-    - name: Install Dependencies
-      run: npm install
+    # - name: Install Dependencies
+    #   run: npm install
       
     - name: Print current working directory
       run: |
