@@ -73,22 +73,28 @@ function findTODOs(filePath) {
               const title = `TODO: ${todoText}`;
               const body = `Found a TODO comment in [${filePath}] at line ${index + 1}: ${todoText}`;
               console.log(`Body of issue: ${body}`)
-              createIssue(title, body).catch(console.error);
+              // createIssue(title, body).catch(console.error);
           }
       }
   })
 }
 
 
-function scanDirectory (directory) {
+function scanDirectory(directory, ignoreDirs = ['node_modules','dist','build','lib','coverage']) {
   fs.readdirSync(directory, { withFileTypes: true }).forEach(dirent => {
-    const fullPath = path.join(directory, dirent.name)
+    const fullPath = path.join(directory, dirent.name);
     if (dirent.isDirectory()) {
-      scanDirectory(fullPath)
+      // Skip the directory if it's in the ignore list
+      if (ignoreDirs.includes(dirent.name)) {
+        console.log(`Skipping directory: ${fullPath}`);
+        return; // Skip this directory
+      }
+      scanDirectory(fullPath, ignoreDirs); // Recursively scan subdirectories
     } else if (dirent.isFile() && dirent.name.endsWith('.js')) {
-      findTODOs(fullPath)
+      findTODOs(fullPath); // Only process .js files, adjust as needed
     }
-  })
+  });
 }
+
 
 scanDirectory(process.env.GITHUB_WORKSPACE)
