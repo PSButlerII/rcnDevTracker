@@ -12,6 +12,7 @@ const chatApp = {
   message: 'Hello, I am a message from the server',
   waitingRoomModel: null,
   waitingRoomUser: null,
+  // TODO: Figure out how to use the ReconLogger in this document.
 
   init: function () {
     this.peerConnection = new RTCPeerConnection(this.configuration)
@@ -71,7 +72,7 @@ const chatApp = {
       alert('Notification: ' + message)
     })
     this.connection.on('RefreshOrNavigate', function (data) {
-      // Data contains the URL to which the user should be navigated.
+      // This is for the AcceptUser response.  Data contains the URL to which the user should be navigated.
       window.location.href = data.url
     })
 
@@ -166,6 +167,7 @@ const chatApp = {
     this.connection.invoke('UserLeaving', this.userId)
 
     // If there's an active call, end it
+    // TODO: Add logic to check if there is an active call before ending it.  This actually throw an error if there is no active call.
     this.endCall()
 
     // Use jQuery to send a POST request
@@ -238,16 +240,6 @@ const chatApp = {
           console.error('Stack trace: ' + err.stack) // Logs stack trace if available
         }
       })
-    // this.handleJoinRequest(userId, room)
-    // Perhaps I should open the Modal here. I'm not sure if this is the right place to do it
-    // ,but it's the only place I can think of right now.
-
-    // Open the modal here
-    /*    $('#requestingUserId').text(userId) // Assuming userId is enough for the owner to recognize the requester
-            $('#joinRequestModal').modal('show') */
-
-    // Opening the modal here, causes the modal to open on the requester's side, not the owner's side.
-    // While I'm glad to finally see the Modal, I  need to find a way to open it on the owner's side.
   },
 
   toggleRoomState: function () {
@@ -298,40 +290,6 @@ const chatApp = {
     const li = document.createElement('li')
     li.textContent = `${user}: ${message}`
     document.getElementById('messagesList').appendChild(li)
-  },
-
-  handleJoinResponse: function () { console.log('mew') },
-
-  handleJoinRequest: function (userId, room) {
-    // Show modal with user's details
-    // document.getElementById('requestingUserId').textContent = userId
-    // Assuming you're using jQuery to handle the modal
-    // $('#requestingUserId').text(userId) // Assuming userId is enough for the owner to recognize the requester
-    // $('#joinRequestModal').modal('show')
-    // get the session owner from the rooomState object
-    const waitingRoom = window.waitingRoomData || [] // Fallback to an empty array if undefined
-    // get the room name from the waiting room object
-    const roomName = waitingRoom.$values[0].room
-    const sessionOwner = waitingRoom.$values[0].roomState.sessionOwnerId
-    const waitingRoomUser = waitingRoom.$values[0].user.userName
-    /*  if (sessionOwner !== userId) {
-      // Open the modal here
-      $('#requestingUserId').text(userId) // Assuming userId is enough for the owner to recognize the requester
-      $('#joinRequestModal').modal('show')
-    } */
-    // invoke JoinRequest on the server
-    this.connection.invoke('JoinRequest', sessionOwner, roomName).then(function () {
-      console.log('Request sent to owner')
-    })
-      .catch(function (err) {
-        console.error('Error message: ' + err.message) // Logs the detailed message
-        if (err.stack) {
-          console.error('Stack trace: ' + err.stack) // Logs stack trace if available
-        }
-      })
-
-    $('#requestingUserId').text(waitingRoomUser) // Assuming userId is enough for the owner to recognize the requester
-    $('#joinRequestModal').modal('show')
   }
 }
 

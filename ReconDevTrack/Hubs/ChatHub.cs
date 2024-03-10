@@ -169,6 +169,7 @@ namespace ReconDevTrack.Hubs
             // You might need to implement this based on how you manage rooms and admins.
             var roomAdminId = await GetRoomAdminId(roomName);
             Console.WriteLine("RequestJoinRoom called from : " + Context.UserIdentifier +": username:"+ Context.User.Identity.Name+ " " + "Room name: " + roomName +" To roomAdminId: " + roomAdminId);
+
             string message = $"RequestJoinRoom called from :{Context.UserIdentifier}, username: {Context.User.Identity.Name},  Room name: {roomName}, To roomAdminId: {roomAdminId}";
 
             // Notify the room admin about this join request.
@@ -201,8 +202,6 @@ namespace ReconDevTrack.Hubs
 
                 await Clients.User(roomAdminId).SendAsync("JoinRequest", roomName, userId);
                 // open model to accept or reject the request
-
-
             }
             catch (Exception e)
             {

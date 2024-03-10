@@ -207,7 +207,6 @@ namespace ReconDevTrack.Controllers
                 {
                     url = Url.Action("Index", "Chatroom", new { chatId = userConnection.ChatId, roomStateId = roomState.RoomStateId, fullname = user.FullName, RoomState = roomState, Room = room })
                 });
-
                 return Json(new { success = true });
             }
             catch (Exception e)
@@ -215,7 +214,6 @@ namespace ReconDevTrack.Controllers
                 Console.WriteLine(e);
                 throw;
             }
-
         }   
 
         public async Task<IActionResult> RejectUserAsync(string userId, RoomType room)
@@ -225,6 +223,7 @@ namespace ReconDevTrack.Controllers
 
             _roomService.RemoveUserConnection(userConnection);
             _roomService.RemoveUserFromRoomState(userConnection);
+
             _roomService.UpdateRoomState(_roomService.GetRoomState(room));
 
             return RedirectToAction("RoomSelection","Chatroom");
@@ -243,17 +242,15 @@ namespace ReconDevTrack.Controllers
 
             await _roomService.RemoveUserFromRoomAsync(userId, room);
             try
-            {
-              /*  if(await _userManager.IsInRoleAsync(user, "SessionOwner"))
-                    await _userManager.RemoveFromRoleAsync(user, "SessionOwner");*/
-              // Since this is getting called the room is closed.  If any of the users in the roomm have the role of session owner, remove it
-                if (_roomService.GetNumberOfUsers(room) == 0)
+            {              
+              //TODO: Since this is getting called the room is closed.  If any of the users in the roomm have the role of session owner, remove it
+                if (_roomService.GetNumberOfUsers(room) == 1)
                 {
                     var users = _roomService.GetUsersInRoom(room);
                     foreach (var u in users)
                     {
                         if (await _userManager.IsInRoleAsync(u, "SessionOwner"))
-                            await _userManager.RemoveFromRoleAsync(u, "SessionOwner");
+                            await _userManager.RemoveFromRoleAsync(u, "SessionOwner");                        
                     }
                 }
             }

@@ -35,7 +35,7 @@ namespace ReconDevTrack.Controllers
             _context = context;
             _logger = logger;
             _ftpSettings = ftpSettings.Value;
-            ConfigureLogging();
+            //ConfigureLogging();
         }
 
 
@@ -497,7 +497,7 @@ namespace ReconDevTrack.Controllers
         //}
         #endregion
 
-        private static void ConfigureLogging()
+        /*private static void ConfigureLogging()
         {
             Log.Logger = new LoggerConfiguration()
                 .MinimumLevel.Verbose()
@@ -506,7 +506,7 @@ namespace ReconDevTrack.Controllers
                     rollingInterval: RollingInterval.Day,
                     outputTemplate: "{Timestamp:yyyy-MM-dd HH:mm:ss.fff zzz} [{Level}] {Message}{NewLine}{Exception}")
                 .CreateLogger();
-        }
+        }*/
 
     }
 }

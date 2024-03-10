@@ -26,6 +26,8 @@ using Hangfire.SqlServer;
 using Hangfire.Dashboard;
 using ReconDevTrack.Helpers;
 using NeutrinoApi;
+using ReconDevTrack.Extentions;
+using Serilog;
 
 namespace ReconDevTrack
 {
@@ -37,11 +39,12 @@ namespace ReconDevTrack
         public Startup(IConfiguration configuration)
         {
             Configuration = configuration;
+            ConfigureLogging();
         }
 
         public void ConfigureServices(IServiceCollection services)
         {
-            var connectionString = Configuration.GetConnectionString("ReconDevTrackDbContextConnection") ?? throw new InvalidOperationException("Connection string 'ReconDevTrackDbContextConnection' not found.");
+            var connectionString = Configuration.GetConnectionString("ReconDevTrackDbContextConnection") ?? throw new InvalidOperationException("Connection string 'ReconDevTrackDbContextConnection' not found.");       
 
             services.AddAuthentication();
             services.AddDbContext<ReconDevTrackDbContext>(options => options.UseSqlServer(EncryptionHelper.Decrypt(connectionString)));
@@ -59,7 +62,6 @@ namespace ReconDevTrack
                 .AddEntityFrameworkStores<ReconDevTrackDbContext>();
 
             //services.AddDbContext<ReconDevTrackDbContext>(options => options.UseSqlServer(Configuration.GetConnectionString(connectionString)));
-
 
             services.AddSwaggerGen(c =>
             {
@@ -152,6 +154,7 @@ namespace ReconDevTrack
 
             }
         }
+
         public class EmailConfirmationTokenProviderOptions : DataProtectionTokenProviderOptions
         {
             public EmailConfirmationTokenProviderOptions()
@@ -203,6 +206,7 @@ namespace ReconDevTrack
                 // Do nothing
             }
         }
+
         public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
         {
             if (env.IsDevelopment())
@@ -300,6 +304,17 @@ namespace ReconDevTrack
             services.AddScoped<IUserRepository, UserRepository>();
             services.AddScoped<IRoleRepository, RoleRepository>();
             services.AddScoped<IUnitOfWork, UnitOfWork>();
+        }
+
+        private static void ConfigureLogging()
+        {
+            Log.Logger = new LoggerConfiguration()
+                .MinimumLevel.Verbose()
+                .WriteTo.File(
+                    Path.Combine("Logs", "ReconOutput.log"),
+                    rollingInterval: RollingInterval.Day,
+                    outputTemplate: "{Timestamp:yyyy-MM-dd HH:mm:ss.fff zzz} [{Level}] {Message}{NewLine}{Exception}")
+                .CreateLogger();
         }
     }
 

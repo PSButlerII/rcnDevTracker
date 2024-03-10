@@ -244,8 +244,20 @@ namespace ReconDevTrack.Services
         {
             var userConnection = _context.chatrooms.FirstOrDefault(r => r.ConnectedUser.Id == userId && r.Room == room);
             var roomState = GetRoomState(room);
-            RemoveUserConnection(userConnection);
-            roomState.NumberOfUsers--;
+            try
+            {
+                RemoveUserConnection(userConnection);
+            }
+            catch (NullReferenceException nre)
+            {
+                Console.WriteLine("User connection was null: " + nre);
+                throw;
+            }
+
+            //TODO: Need to make sure that the number of users in the room is getting redudeced and the occupants are getting removed
+            if(roomState.NumberOfUsers>0)
+                roomState.NumberOfUsers--;
+            roomState.Occupants.Remove(userConnection);
             UpdateRoomState(roomState);
         }
 
